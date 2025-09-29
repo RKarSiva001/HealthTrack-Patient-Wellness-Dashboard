@@ -1,0 +1,320 @@
+:root {
+      --teal: #4dc0b5;
+      --green: #82c91e;
+      --blue: #339af0;
+      --soft-bg: #f0f7f7;
+      --card-bg: #ffffff;
+      --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      --text-color: #2a2a2a;
+      --border-radius: 12px;
+      --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      --transition: 0.3s ease;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--soft-bg);
+      color: var(--text-color);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      grid-template-rows: 60px 1fr;
+      grid-template-areas:
+        "sidebar header"
+        "sidebar main";
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    nav.sidebar {
+      grid-area: sidebar;
+      background-color: var(--teal);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 1rem;
+      gap: 1rem;
+      position: fixed;
+      height: 100%;
+      width: 240px;
+      overflow-y: auto;
+    }
+    nav.sidebar h2 {
+      margin: 0 0 1rem;
+      font-weight: 700;
+      font-size: 1.5rem;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+    nav.sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: white;
+      text-decoration: none;
+      padding: 0.6rem 1rem;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: background-color var(--transition);
+      cursor: pointer;
+    }
+    nav.sidebar a:hover,
+    nav.sidebar a.active {
+      background-color: var(--green);
+      box-shadow: var(--shadow);
+    }
+    nav.sidebar a i,
+    nav.sidebar a svg {
+      font-size: 1.2rem;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* Header */
+    header {
+      grid-area: header;
+      background-color: white;
+      box-shadow: var(--shadow);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.5rem;
+      position: fixed;
+      width: calc(100% - 240px);
+      height: 60px;
+      top: 0;
+      right: 0;
+      z-index: 1000;
+    }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+    .profile img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--green);
+      transition: transform var(--transition);
+    }
+    .profile:hover img {
+      transform: scale(1.1);
+    }
+    .profile-name {
+      font-weight: 600;
+      color: var(--text-color);
+      white-space: nowrap;
+    }
+    .notification {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: var(--text-color);
+      transition: color var(--transition);
+    }
+    .notification:hover {
+      color: var(--green);
+    }
+    .notification .badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      height: 16px;
+      width: 16px;
+      background-color: var(--green);
+      color: white;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Main content */
+    main {
+      grid-area: main;
+      margin-top: 60px;
+      background-color: var(--soft-bg);
+      padding: 2rem;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+    }
+
+    /* Health Metrics using Bootstrap grid */
+    .health-cards > .row {
+      margin: 0 -0.5rem; /* Negative margin for gutters */
+    }
+    .health-cards .card {
+      background-color: var(--card-bg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      margin: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform var(--transition);
+      height: 100%;
+    }
+    .health-cards .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+    .health-cards .card i {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--teal);
+    }
+    .health-cards .card.heart i {
+      color: var(--green);
+    }
+    .health-cards .card.bp i {
+      color: var(--teal);
+    }
+    .health-cards .card.oxygen i {
+      color: var(--blue);
+    }
+    .health-cards .card.bmi i {
+      color: var(--green);
+    }
+    .health-cards .card h3 {
+      margin: 0.25rem 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-color);
+    }
+    .health-cards .card p {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* Tables */
+    section.table-section {
+      background-color: var(--card-bg);
+      padding: 1rem 1.5rem 2rem 1.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-top: 2rem;
+    }
+    section.table-section h2 {
+      color: var(--teal);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+    }
+    th,
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background-color: var(--soft-bg);
+      font-weight: 600;
+      color: var(--teal);
+    }
+    tbody tr:hover {
+      background-color: #e6f7f7;
+      transition: background-color 0.3s ease;
+    }
+
+    /* Patient Profile Card */
+    .profile-card {
+      background-color: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      max-width: 350px;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .profile-card h2 {
+      color: var(--green);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .profile-info p {
+      margin: 0.3rem 0;
+      font-size: 1.05rem;
+      color: #444;
+    }
+    .profile-info span {
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    /* Hover animation for sidebar links */
+    nav.sidebar a:hover, nav.sidebar a.active {
+      background-color: var(--green);
+      opacity: 0.9;
+    }
+    a:hover {
+      opacity: 0.85;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 991.98px) {
+      body {
+        grid-template-columns: 60px 1fr;
+      }
+      nav.sidebar {
+        width: 60px;
+        padding: 1rem 0.5rem;
+      }
+      nav.sidebar h2 {
+        font-size: 1rem;
+        margin-bottom: 0.8rem;
+        writing-mode: vertical-lr;
+        transform: rotate(180deg);
+        text-align: center;
+      }
+      nav.sidebar a {
+        justify-content: center;
+        padding: 0.7rem 0.25rem;
+        font-size: 0;
+      }
+      nav.sidebar a i {
+        font-size: 1.5rem;
+        width: auto;
+      }
+      nav.sidebar a span {
+        display: none;
+      }
+      header {
+        width: calc(100% - 60px);
+      }
+      main {
+        margin-left: 60px;
+        margin-top: 60px;
+        padding: 1rem;
+      }
+      .profile-card {
+        max-width: 100%;
+        margin-top: 1rem;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      main {
+        padding: 1rem 0.5rem;
+      }
+    }
